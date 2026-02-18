@@ -19,7 +19,7 @@ class CallImport implements ToModel, WithHeadingRow
             'subject'        => $row['subject'] ?? '',
             'status'         => $row['opportunities'] ?? '',
             'new_callable_id'=> $contact ? $contact->id : null,
-            'new_callable_type' => $contact ? 'App\Contact' : null,
+            'new_callable_type' => $contact ? \App\Contact::class : null,
             'type'           => $row['call_type'] ?? '',
             'duration'       => $row['duration'] ?? '',
             'description'    => $row['call_description'] ?? '',

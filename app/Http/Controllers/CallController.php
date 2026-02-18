@@ -169,7 +169,7 @@ class CallController extends Controller
                 'status'=>$request->status,
                 'call_date'=> $request->call_date,
                 'new_callable_id'=>$contactId,
-                'new_callable_type' => 'App\Contact',
+                'new_callable_type' => \App\Contact::class,
                 'type'=>$request->call_type,
                 'duration'=>$request->duration,
                 'description'=>$request->description,
@@ -213,7 +213,7 @@ class CallController extends Controller
 	                'subject' => $request->meeting_subject,
 	                'status' => "Planned",
 	                'meetingable_id' => $contactId,
-	                'meetingable_type' => 'App\Contact',
+	                'meetingable_type' => \App\Contact::class,
 	                'account_id' => $accountId,
 	                'location' => $request->location,
 	                'description' => $request->description,
@@ -235,7 +235,7 @@ class CallController extends Controller
 	                'subject' => $request->task_subject,
 	                'status' => 'Open',
 	                'taskable_id' => $contactId,
-	                'taskable_type' => 'App\Contact',
+	                'taskable_type' => \App\Contact::class,
 	                'priority' => $request->priority,
 	                'due_date' => $request->dua_date,
 	                'description' => $request->description,
@@ -305,9 +305,9 @@ class CallController extends Controller
         $callableType = $data_1->new_callable_type;
         if ($callableId) {
             if (Contact::where('id', $callableId)->exists()) {
-                $callableType = 'App\Contact';
+                $callableType = \App\Contact::class;
             } elseif (class_exists(Lead::class) && Lead::where('id', $callableId)->exists()) {
-                $callableType = 'App\Lead';
+                $callableType = \App\Lead::class;
             }
         }
 
@@ -359,7 +359,7 @@ class CallController extends Controller
                 'status'=>$request->call_status,
                 'call_date'=> $request->call_date,
                 'new_callable_id'=>$request->call_contact_id,
-                'new_callable_type'=>($request->call_to_lead == null)? 'App\Contact' : 'App\Lead',
+                'new_callable_type'=>($request->call_to_lead == null)? \App\Contact::class : \App\Lead::class,
                 'type'=>$request->call_type,
                 'duration'=>$request->call_duration,
                 'description'=>$request->call_description,

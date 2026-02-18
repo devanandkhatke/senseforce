@@ -53,15 +53,15 @@ class User extends Authenticatable implements MustVerifyEmail
 
     public function calls()
     {
-        return $this->hasMany('App\NewCall','created_by');
+        return $this->hasMany(\App\NewCall::class,'created_by');
     }
     public function accounts()
     {
-        return $this->hasMany('App\Account','created_by');
+        return $this->hasMany(\App\Account::class,'created_by');
     }
     public function oppts()
     {
-        return $this->hasMany('App\Opportunities','created_by');
+        return $this->hasMany(\App\Opportunities::class,'created_by');
     }
     
     public function conyence()
