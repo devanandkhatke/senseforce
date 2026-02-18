@@ -677,16 +677,16 @@ class QuotationController extends Controller
 
                 // $body->renderText('emails.quotations',$message);
                 $msg->setSubject($subject)
-                        ->setFrom(array($user->username => 'Powervision'))
-                        ->setTo(array(
+                        ->setFrom([$user->username => 'Powervision'])
+                        ->setTo([
                             'khatkegajanan@gmail.com'
-                        ))
+                        ])
                         ->setCc($cc ?? [])
                         ->setBcc($bcc ?? [])
                         ->setBody($message,'text/html')
                         ->attach($attach);
 
-                $stream = imap_open("{imap.asia.secureserver.net/imap/ssl/novalidate-cert}", "vaishali.d@sosense.co.in", "welcome123", null, 1, array('DISABLE_AUTHENTICATOR' => 'GSSAPI'));
+                $stream = imap_open("{imap.asia.secureserver.net/imap/ssl/novalidate-cert}", "vaishali.d@sosense.co.in", "welcome123", null, 1, ['DISABLE_AUTHENTICATOR' => 'GSSAPI']);
                 // connect to IMAP SSL (port 993) without Kerberos and no certificate validation
 
                 imap_append($stream,"{imap.asia.secureserver.net/imap/ssl/novalidate-cert}Sent Items",$msg."\r\n","\\Seen");
