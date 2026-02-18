@@ -12,11 +12,11 @@ class Customer extends Model
 
     public function calls()
     {
-        return $this->hasMany('App\Call', 'fk_cust_id');
+        return $this->hasMany(\App\Call::class, 'fk_cust_id');
     }
     public function quotations()
     {
-        return $this->hasMany('App\Quotation', 'fk_cust_id');
+        return $this->hasMany(\App\Quotation::class, 'fk_cust_id');
     }
 
     public function status()

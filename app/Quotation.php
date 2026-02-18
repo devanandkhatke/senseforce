@@ -47,11 +47,11 @@ class Quotation extends Model
 
     public function user()
     {
-        return $this->belongsTo('App\User', 'created_by');
+        return $this->belongsTo(\App\User::class, 'created_by');
     }
     public function template()
     {
-        return $this->belongsTo('App\QuotationTemplate', 'template_id');
+        return $this->belongsTo(\App\QuotationTemplate::class, 'template_id');
     }
 
     public function buyback_items()

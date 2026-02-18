@@ -13,25 +13,25 @@ class Account extends Model
 
     public function contacts()
     {
-        return $this->hasMany('App\Contact', 'account_id');
+        return $this->hasMany(\App\Contact::class, 'account_id');
     }
 
     public function oppts()
     {
-        return $this->hasMany('App\Opportunities', 'account_id');
+        return $this->hasMany(\App\Opportunities::class, 'account_id');
     }
     public function quotes()
     {
-        return $this->hasMany('App\Quotation', 'account_id');
+        return $this->hasMany(\App\Quotation::class, 'account_id');
     }
     public function owner()
     {
-        return $this->belongsTo('App\User', 'created_by');
+        return $this->belongsTo(\App\User::class, 'created_by');
     }
 
 
     public function modefied_by()
     {
-        return $this->belongsTo('App\User', 'updated_by');
+        return $this->belongsTo(\App\User::class, 'updated_by');
     }
 }

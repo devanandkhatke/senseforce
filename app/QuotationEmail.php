@@ -23,11 +23,11 @@ class QuotationEmail extends Model
     }
     public function sentBy()
     {
-        return $this->belongsTo('App\User', 'created_by');
+        return $this->belongsTo(\App\User::class, 'created_by');
     }
 
     public function account()
     {
-        return $this->belongsTo('App\Account', 'cust_id');
+        return $this->belongsTo(\App\Account::class, 'cust_id');
     }
 }

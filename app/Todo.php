@@ -15,6 +15,6 @@ class Todo extends Model
     }
     public function owner()
     {
-        return $this->belongsTo('App\User', 'created_by');
+        return $this->belongsTo(\App\User::class, 'created_by');
     }
 }

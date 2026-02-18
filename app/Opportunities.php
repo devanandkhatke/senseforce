@@ -17,15 +17,15 @@ class Opportunities extends Model
     }
     public function owner()
     {
-        return $this->belongsTo('App\User', 'created_by');
+        return $this->belongsTo(\App\User::class, 'created_by');
     }
     public function quotes()
     {
-        return $this->hasMany('App\Quotation', 'opportunity_id');
+        return $this->hasMany(\App\Quotation::class, 'opportunity_id');
     }
 
     public function modefied_by()
     {
-        return $this->belongsTo('App\User', 'updated_by');
+        return $this->belongsTo(\App\User::class, 'updated_by');
     }
 }

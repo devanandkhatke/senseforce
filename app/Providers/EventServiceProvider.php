@@ -18,8 +18,8 @@ class EventServiceProvider extends ServiceProvider
         // Registered::class => [
         //     SendEmailVerificationNotification::class,
         // ],
-        'App\Events\InviteUser'=>[
-            'App\Listeners\SendUserDetails',
+        \App\Events\InviteUser::class=>[
+            \App\Listeners\SendUserDetails::class,
         ],
     ];
 

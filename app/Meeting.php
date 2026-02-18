@@ -21,11 +21,11 @@ class Meeting extends Model
     }
     public function owner()
     {
-        return $this->belongsTo('App\User', 'created_by');
+        return $this->belongsTo(\App\User::class, 'created_by');
     }
 
     public function modefied_by()
     {
-        return $this->belongsTo('App\User', 'updated_by');
+        return $this->belongsTo(\App\User::class, 'updated_by');
     }
 }

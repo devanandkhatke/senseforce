@@ -19,30 +19,30 @@ class Contact extends Model
 
     public function owner()
     {
-        return $this->belongsTo('App\User', 'created_by');
+        return $this->belongsTo(\App\User::class, 'created_by');
     }
 
     public function quotes()
     {
-        return $this->hasMany('App\Quotation', 'contact_id');
+        return $this->hasMany(\App\Quotation::class, 'contact_id');
     }
     public function modefied_by()
     {
-        return $this->belongsTo('App\User', 'updated_by');
+        return $this->belongsTo(\App\User::class, 'updated_by');
     }
 
     public function calls()
     {
-        return $this->morphMany('App\NewCall', 'new_callable');
+        return $this->morphMany(\App\NewCall::class, 'new_callable');
     }
 
     public function meetings()
     {
-        return $this->morphMany('App\Meeting', 'meetingable');
+        return $this->morphMany(\App\Meeting::class, 'meetingable');
     }
 
     public function tasks()
     {
-        return $this->morphMany('App\Task', 'taskable');
+        return $this->morphMany(\App\Task::class, 'taskable');
     }
 }

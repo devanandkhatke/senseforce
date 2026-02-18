@@ -314,16 +314,16 @@ class LeadController extends Controller
             ]);
             foreach ($lead->calls as $value) {
                 // dump($value);
-                $value->update(['new_callable_id'=>$contact->id,'new_callable_type'=>'App\Contact']);
+                $value->update(['new_callable_id'=>$contact->id,'new_callable_type'=>\App\Contact::class]);
             }
             foreach ($lead->meetings as $value) {
                 // dump($value);
-                $value->update(['meetingable_id'=>$contact->id,'meetingable_type'=>'App\Contact']);
+                $value->update(['meetingable_id'=>$contact->id,'meetingable_type'=>\App\Contact::class]);
             }
 
             foreach ($lead->tasks as $value) {
                 // dump($value);
-                $value->update(['taskable_id'=>$contact->id,'taskable_type'=>'App\Contact']);
+                $value->update(['taskable_id'=>$contact->id,'taskable_type'=>\App\Contact::class]);
             }
             DB::commit();
             return response(['success'=>'success'],200);

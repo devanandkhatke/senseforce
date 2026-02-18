@@ -10,6 +10,6 @@ class QuotationTemplate extends Model
     protected $fillable = ['title','company_name','subtitle','logo','full_address'];
     public function employees()
     {
-        return $this->belongsToMany('App\Employee', 'emp_temps','temp_id', 'emp_id' );
+        return $this->belongsToMany(\App\Employee::class, 'emp_temps','temp_id', 'emp_id' );
     }
 }

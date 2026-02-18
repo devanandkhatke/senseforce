@@ -12,6 +12,6 @@ class ServiceReport extends Model
 
     public function issue()
     {
-        return $this->belongsTo('App\Issue', 'issue_id');
+        return $this->belongsTo(\App\Issue::class, 'issue_id');
     }
 }

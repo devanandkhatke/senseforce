@@ -90,7 +90,7 @@ class Employee extends Model
     }
     public function templates()
     {
-        return $this->belongsToMany('App\QuotationTemplate', 'emp_temps', 'emp_id', 'temp_id');
+        return $this->belongsToMany(\App\QuotationTemplate::class, 'emp_temps', 'emp_id', 'temp_id');
     }
     public function conyence()
     {

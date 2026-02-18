@@ -44,14 +44,14 @@ class CallExports implements FromCollection, WithHeadings, WithMapping, WithEven
 
         if ($call->new_callable) {
             // For Contact type
-            if ($call->new_callable_type == 'App\\Contact') {
+            if ($call->new_callable_type == \App\Contact::class) {
                 $company = $call->new_callable->account->name ?? '-';
                 $contactPerson = trim(($call->new_callable->salutation ?? '') . ' ' .
                                      ($call->new_callable->first_name ?? '') . ' ' .
                                      ($call->new_callable->last_name ?? ''));
             } 
             // For Lead type
-            else if ($call->new_callable_type == 'App\\Lead') {
+            else if ($call->new_callable_type == \App\Lead::class) {
                 $company = $call->new_callable->company_name ?? '-';
                 $contactPerson = trim(($call->new_callable->salutation ?? '') . ' ' .
                                      ($call->new_callable->first_name ?? '') . ' ' .
